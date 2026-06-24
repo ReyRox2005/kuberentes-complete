@@ -1,0 +1,27 @@
+kind: Deploymeny
+apiVersion: apps/v1
+
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+  namespace: nginx
+
+spec:
+  replicas: 2
+  selector:
+    matchlabels:
+      app: nginx
+
+  template:
+    name: nginx
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      container:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
